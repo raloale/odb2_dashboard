@@ -1,0 +1,13 @@
+﻿pid,request,name
+01,0101,Estado MIL y DTC
+04,0104,Carga calculada
+05,0105,Temperatura refrigerante
+0B,010B,Presión MAP
+0C,010C,RPM
+0D,010D,Velocidad
+0F,010F,Temperatura admisión
+10,0110,Caudal MAF
+1C,011C,Estándar OBD
+20,0120,PID estándar (consultar definición)
+21,0121,Distancia con MIL
+23,0123,Presión rail absoluta

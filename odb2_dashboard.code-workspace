@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"name": "A_gateway",
+			"path": "A_gateway"
+		},
+		{
+			"name": "B_ecu_simulator",
+			"path": "B_ecu_simulator"
+		}
+	],
+	"settings": {}
+}

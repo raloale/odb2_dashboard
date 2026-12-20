@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-12-17T19:19:35",
+  "port": "COM6",
+  "baud": 38400,
+  "protocol": "6",
+  "queries": {
+    "0100": {
+      "raw": "4100983B0011\r\r>",
+      "bitmaps": [
+        "983B0011"
+      ]
+    },
+    "0120": {
+      "raw": "4120A0000000\r\r>",
+      "bitmaps": [
+        "A0000000"
+      ]
+    }
+  },
+  "supported_pids": [
+    {
+      "pid": "01",
+      "request": "0101",
+      "name": "Estado MIL y DTC"
+    },
+    {
+      "pid": "04",
+      "request": "0104",
+      "name": "Carga calculada"
+    },
+    {
+      "pid": "05",
+      "request": "0105",
+      "name": "Temperatura refrigerante"
+    },
+    {
+      "pid": "0B",
+      "request": "010B",
+      "name": "Presión MAP"
+    },
+    {
+      "pid": "0C",
+      "request": "010C",
+      "name": "RPM"
+    },
+    {
+      "pid": "0D",
+      "request": "010D",
+      "name": "Velocidad"
+    },
+    {
+      "pid": "0F",
+      "request": "010F",
+      "name": "Temperatura admisión"
+    },
+    {
+      "pid": "10",
+      "request": "0110",
+      "name": "Caudal MAF"
+    },
+    {
+      "pid": "1C",
+      "request": "011C",
+      "name": "Estándar OBD"
+    },
+    {
+      "pid": "20",
+      "request": "0120",
+      "name": "PID estándar (consultar definición)"
+    },
+    {
+      "pid": "21",
+      "request": "0121",
+      "name": "Distancia con MIL"
+    },
+    {
+      "pid": "23",
+      "request": "0123",
+      "name": "Presión rail absoluta"
+    }
+  ],
+  "warnings": []
+}
