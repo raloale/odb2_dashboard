@@ -1,4 +1,4 @@
-# Install script for directory: D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/ps7_cortexa9_0/freertos_ps7_cortexa9_0/bsp/libsrc/sdps/src
+# Install script for directory: D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/ps7_cortexa9_0/freertos_ps7_cortexa9_0/bsp/libsrc/sdps/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

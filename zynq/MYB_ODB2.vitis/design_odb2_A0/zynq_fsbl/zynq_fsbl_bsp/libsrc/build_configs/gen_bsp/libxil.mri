@@ -1,20 +1,20 @@
 create libxil.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/xadcps/src/libxadcps.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/usbps/src/libusbps.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/libuartps.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/libttcps.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/spi/src/libspi.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/sdps/src/libsdps.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/scuwdt/src/libscuwdt.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/scutimer/src/libscutimer.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/scugic/src/libscugic.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/qspips/src/libqspips.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src/libiicps.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/libgpio.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/emacps/src/libemacps.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/dmaps/src/libdmaps.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/devcfg/src/libdevcfg.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/coresightps_dcc/src/libcoresightps_dcc.a
-addlib D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/canps/src/libcanps.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/xadcps/src/libxadcps.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/usbps/src/libusbps.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/libuartps.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/libttcps.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/spi/src/libspi.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/sdps/src/libsdps.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/scuwdt/src/libscuwdt.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/scutimer/src/libscutimer.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/scugic/src/libscugic.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/qspips/src/libqspips.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src/libiicps.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/libgpio.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/emacps/src/libemacps.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/dmaps/src/libdmaps.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/devcfg/src/libdevcfg.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/coresightps_dcc/src/libcoresightps_dcc.a
+addlib D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/canps/src/libcanps.a
 save
 end

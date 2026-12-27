@@ -1,4 +1,4 @@
-# Install script for directory: D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/ps7_cortexa9_0/freertos_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm
+# Install script for directory: D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/ps7_cortexa9_0/freertos_ps7_cortexa9_0/bsp/libsrc/standalone/src/arm
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -39,11 +39,11 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/ps7_cortexa9_0/freertos_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/common/cmake_install.cmake")
+  include("D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/ps7_cortexa9_0/freertos_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/common/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/ps7_cortexa9_0/freertos_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/cortexa9/cmake_install.cmake")
+  include("D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/ps7_cortexa9_0/freertos_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/cortexa9/cmake_install.cmake")
 endif()
 

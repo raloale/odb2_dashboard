@@ -3,7 +3,7 @@
   "type": "PLATFORM",
   "configuration": {
     "description": "",
-    "xsa": "D:\\Proyectos\\NECS\\MYD\\MYB_ODB2\\design_odb2_A1.xsa",
+    "xsa": "D:\\Labs\\electrolabs_raloale\\odb2_dashboard\\zynq\\MYB_ODB2\\design_odb2_A1.xsa",
     "xsaPathInPlatform": "design_odb2_A0\\hw\\design_odb2_A1.xsa",
     "emulationXsa": "",
     "emulationXsaPathInPlatform": "",

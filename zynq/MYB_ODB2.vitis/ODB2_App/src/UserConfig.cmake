@@ -32,7 +32,7 @@ set(USER_INCLUDE_DIRECTORIES
 "canbus"
 )
 set(USER_COMPILE_SOURCES
-"freertos_hello_world.c"
+"main.c"
 "canbus/can1_obd.c"
 "display/gc9a01_port.c"
 "display/gc9a01_spi_test.c"

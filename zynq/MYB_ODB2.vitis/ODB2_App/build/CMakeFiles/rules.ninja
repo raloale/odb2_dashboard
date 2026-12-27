@@ -44,7 +44,7 @@ rule CUSTOM_COMMAND
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = C:\Xilinx\Vitis\2024.2\tps\win64\cmake-3.24.2\bin\cmake.exe --regenerate-during-build -SD:\Proyectos\NECS\MYD\MYB_ODB2.vitis\ODB2_App\src -BD:\Proyectos\NECS\MYD\MYB_ODB2.vitis\ODB2_App\build
+  command = C:\Xilinx\Vitis\2024.2\tps\win64\cmake-3.24.2\bin\cmake.exe --regenerate-during-build -SD:\Labs\electrolabs_raloale\odb2_dashboard\zynq\MYB_ODB2.vitis\ODB2_App\src -BD:\Labs\electrolabs_raloale\odb2_dashboard\zynq\MYB_ODB2.vitis\ODB2_App\build
   description = Re-running CMake...
   generator = 1
 
@@ -53,7 +53,7 @@ rule RERUN_CMAKE
 # Rule for re-checking globbed directories.
 
 rule VERIFY_GLOBS
-  command = C:\Xilinx\Vitis\2024.2\tps\win64\cmake-3.24.2\bin\cmake.exe -P D:\Proyectos\NECS\MYD\MYB_ODB2.vitis\ODB2_App\build\CMakeFiles\VerifyGlobs.cmake
+  command = C:\Xilinx\Vitis\2024.2\tps\win64\cmake-3.24.2\bin\cmake.exe -P D:\Labs\electrolabs_raloale\odb2_dashboard\zynq\MYB_ODB2.vitis\ODB2_App\build\CMakeFiles\VerifyGlobs.cmake
   description = Re-checking globbed directories...
   generator = 1
 

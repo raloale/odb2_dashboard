@@ -3,7 +3,7 @@ set(CMAKE_HOST_SYSTEM_NAME "Windows")
 set(CMAKE_HOST_SYSTEM_VERSION "10.0.26200")
 set(CMAKE_HOST_SYSTEM_PROCESSOR "AMD64")
 
-include("D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/ps7_cortexa9_0/freertos_ps7_cortexa9_0/bsp/cortexa9_toolchain.cmake")
+include("D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/ps7_cortexa9_0/freertos_ps7_cortexa9_0/bsp/cortexa9_toolchain.cmake")
 
 set(CMAKE_SYSTEM "FreeRTOS")
 set(CMAKE_SYSTEM_NAME "FreeRTOS")
