@@ -10,6 +10,10 @@
 		{
 			"name": "B_ecu_simulator",
 			"path": "B_ecu_simulator"
+		},
+		{
+			"name": "C_TestGC9A01",
+			"path": "C_TestGC9A01"
 		}
 	],
 	"settings": {}
