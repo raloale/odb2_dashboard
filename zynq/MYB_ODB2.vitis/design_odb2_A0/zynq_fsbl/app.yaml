@@ -1,0 +1,4 @@
+domain_path: D:\Proyectos\NECS\MYD\MYB_ODB2.vitis\design_odb2_A0\zynq_fsbl\zynq_fsbl_bsp
+app_src_dir: C:\Xilinx\Vitis\2024.2\data\embeddedsw\lib\sw_apps\zynq_fsbl
+template: zynq_fsbl
+lang: c

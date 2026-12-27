@@ -1,0 +1,7 @@
+//arch = zynq; split = false; format = BIN
+the_ROM_image:
+{
+	[bootloader]D:\Proyectos\NECS\MYD\MYB_ODB2.vitis\design_odb2_A0\export\design_odb2_A0\sw\boot\fsbl.elf
+	D:\Proyectos\NECS\MYD\MYB_ODB2.vitis\ODB2_App\_ide\bitstream\design_odb2_A0.bit
+	D:\Proyectos\NECS\MYD\MYB_ODB2.vitis\ODB2_App\build\ODB2_App.elf
+}

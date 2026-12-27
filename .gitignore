@@ -53,3 +53,15 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Importacion de librerias
+zynq/MYB_ODB2.vitis/lvgl
+zynq/MYB_ODB2.vitis/src/lvgl
+
+#vivado
+*.cache
+*.hw
+*.runs
+*.sim
+*.jou
+*.log
