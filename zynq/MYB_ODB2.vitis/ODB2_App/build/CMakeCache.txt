@@ -115,13 +115,13 @@ CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 CMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/ODB2_App/build/CMakeFiles/pkgRedirects
 
 //No help, variable specified on the command line.
-CMAKE_INCLUDE_PATH:UNINITIALIZED=D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/export/design_odb2_A0/sw/freertos_ps7_cortexa9_0/include
+CMAKE_INCLUDE_PATH:UNINITIALIZED=D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/export/design_odb2_A0/sw/freertos_ps7_cortexa9_0/include
 
 //Install path prefix, prepended onto install directories.
 CMAKE_INSTALL_PREFIX:PATH=C:/Program Files (x86)/ODB2_App
 
 //No help, variable specified on the command line.
-CMAKE_LIBRARY_PATH:UNINITIALIZED=D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/export/design_odb2_A0/sw/freertos_ps7_cortexa9_0/lib
+CMAKE_LIBRARY_PATH:UNINITIALIZED=D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/export/design_odb2_A0/sw/freertos_ps7_cortexa9_0/lib
 
 //Path to a program.
 CMAKE_LINKER:FILEPATH=C:/Xilinx/Vitis/2024.2/gnu/aarch32/nt/gcc-arm-none-eabi/bin/arm-none-eabi-ld.exe
@@ -150,7 +150,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELEASE:STRING=
 CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 
 //No help, variable specified on the command line.
-CMAKE_MODULE_PATH:UNINITIALIZED=D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/export/design_odb2_A0/sw/freertos_ps7_cortexa9_0
+CMAKE_MODULE_PATH:UNINITIALIZED=D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/export/design_odb2_A0/sw/freertos_ps7_cortexa9_0
 
 //Path to a program.
 CMAKE_NM:FILEPATH=C:/Xilinx/Vitis/2024.2/gnu/aarch32/nt/gcc-arm-none-eabi/bin/arm-none-eabi-nm.exe
@@ -207,7 +207,7 @@ CMAKE_SKIP_INSTALL_RPATH:BOOL=NO
 CMAKE_SKIP_RPATH:BOOL=NO
 
 //Specs file path for using CMAKE toolchain files
-CMAKE_SPECS_FILE:STRING=D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/export/design_odb2_A0/sw/freertos_ps7_cortexa9_0/Xilinx.spec
+CMAKE_SPECS_FILE:STRING=D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/export/design_odb2_A0/sw/freertos_ps7_cortexa9_0/Xilinx.spec
 
 //Flags used by the linker during the creation of static libraries
 // during all build types.
@@ -233,7 +233,7 @@ CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 CMAKE_STRIP:FILEPATH=C:/Xilinx/Vitis/2024.2/gnu/aarch32/nt/gcc-arm-none-eabi/bin/arm-none-eabi-strip.exe
 
 //No help, variable specified on the command line.
-CMAKE_TOOLCHAIN_FILE:UNINITIALIZED=D:/Proyectos/NECS/MYD/MYB_ODB2.vitis/design_odb2_A0/export/design_odb2_A0/sw/freertos_ps7_cortexa9_0/cortexa9_toolchain.cmake
+CMAKE_TOOLCHAIN_FILE:UNINITIALIZED=D:/Labs/electrolabs_raloale/odb2_dashboard/zynq/MYB_ODB2.vitis/design_odb2_A0/export/design_odb2_A0/sw/freertos_ps7_cortexa9_0/cortexa9_toolchain.cmake
 
 //If this value is on, makefiles will be generated without the
 // .SILENT directive, and all commands will be echoed to the console
