@@ -2,6 +2,7 @@
 #include <inttypes.h>
 
 #include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
 #include "freertos/task.h"
 
 #include "esp_log.h"
@@ -15,8 +16,45 @@
 #include "app_nvs.h"
 #include "rgb_led.h"
 #include "display.h"
+#include "encoder.h"
 
 static const char *TAG = "ESP32S3";
+static QueueHandle_t encoder_events;
+static portMUX_TYPE encoder_drop_lock = portMUX_INITIALIZER_UNLOCKED;
+static uint32_t encoder_dropped;
+
+static void encoder_event(encoder_event_t event, void *context)
+{
+    QueueHandle_t queue = context;
+    if (xQueueSend(queue, &event, 0) != pdTRUE) {
+        portENTER_CRITICAL(&encoder_drop_lock);
+        encoder_dropped++;
+        portEXIT_CRITICAL(&encoder_drop_lock);
+    }
+}
+
+static void encoder_log_task(void *arg)
+{
+    QueueHandle_t queue = arg;
+    encoder_event_t event;
+    for (;;) {
+        if (xQueueReceive(queue, &event, portMAX_DELAY) == pdTRUE) {
+            portENTER_CRITICAL(&encoder_drop_lock);
+            uint32_t dropped = encoder_dropped;
+            encoder_dropped = 0;
+            portEXIT_CRITICAL(&encoder_drop_lock);
+            if (dropped != 0) {
+                ESP_LOGW(TAG, "Encoder event queue full: %" PRIu32 " dropped", dropped);
+            }
+            switch (event) {
+            case ENCODER_LEFT: ESP_LOGI(TAG, "Encoder: left"); break;
+            case ENCODER_RIGHT: ESP_LOGI(TAG, "Encoder: right"); break;
+            case ENCODER_PRESS: ESP_LOGI(TAG, "Encoder: pressed"); break;
+            case ENCODER_RELEASE: ESP_LOGI(TAG, "Encoder: released"); break;
+            }
+        }
+    }
+}
 
 void app_main(void)
 {
@@ -74,6 +112,26 @@ void app_main(void)
     if (display_err != ESP_OK)
     {
         ESP_LOGE(TAG, "Display initialization failed: %s", esp_err_to_name(display_err));
+    }
+
+    encoder_events = xQueueCreate(32, sizeof(encoder_event_t));
+    if (encoder_events == NULL)
+    {
+        ESP_LOGE(TAG, "Encoder event queue creation failed");
+    }
+    else if (xTaskCreate(encoder_log_task, "encoder_log", 2048, encoder_events, 4, NULL) != pdPASS)
+    {
+        ESP_LOGE(TAG, "Encoder task creation failed");
+        vQueueDelete(encoder_events);
+        encoder_events = NULL;
+    }
+    else
+    {
+        esp_err_t encoder_err = encoder_init(encoder_event, encoder_events);
+        if (encoder_err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "Encoder initialization failed: %s", esp_err_to_name(encoder_err));
+        }
     }
 
     printf("_______________________________________________________________________\n\r\n\r");

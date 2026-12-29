@@ -1,4 +1,18 @@
 dependencies:
+  espressif/button:
+    component_hash: 26345e8700d3c6435925f9a8f246d224f9c1b99f937c243fe400844eec514b4a
+    dependencies:
+    - name: espressif/cmake_utilities
+      registry_url: https://components.espressif.com
+      require: private
+      version: '*'
+    - name: idf
+      require: private
+      version: '>=4.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 4.2.3
   espressif/cmake_utilities:
     component_hash: 351350613ceafba240b761b4ea991e0f231ac7a9f59a9ee901f751bddc0bb18f
     dependencies:
@@ -37,6 +51,20 @@ dependencies:
       registry_url: https://components.espressif.com/
       type: service
     version: 2.9.3
+  espressif/knob:
+    component_hash: b56694054cd34a683ac2a6f3661963ba00b1dab741a4f3bb59ed6666cbc9f3fb
+    dependencies:
+    - name: espressif/cmake_utilities
+      registry_url: https://components.espressif.com
+      require: private
+      version: 0.*
+    - name: idf
+      require: private
+      version: '>=4.4.1'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.1.0
   espressif/led_strip:
     component_hash: 027f68f2b57b0dca1d68dff6cc1139d9093825aa808c2bc3ca42bb2ce530fce9
     dependencies:
@@ -59,10 +87,12 @@ dependencies:
       type: service
     version: 9.3.0
 direct_dependencies:
+- espressif/button
 - espressif/esp_lcd_gc9a01
 - espressif/esp_lvgl_port
+- espressif/knob
 - espressif/led_strip
 - lvgl/lvgl
-manifest_hash: 964510d986e6cee1efbff96fd35911527f96b39e5d89ee73532e8986d26a95c4
+manifest_hash: 6c5b246c8225aeb472421dca6c09d216d68dc6cf5ef5e4a5b960f0e831096b7b
 target: esp32s3
 version: 3.0.0

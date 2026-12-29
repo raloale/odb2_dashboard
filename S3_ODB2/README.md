@@ -14,25 +14,27 @@ Usar la API desde una sola tarea o sincronizar las llamadas externamente.
 Desde la shell serie, usar `led <rojo> <verde> <azul>` con valores decimales
 de 0 a 255, por ejemplo `led 255 0 0` para rojo. `led off` apaga el LED.
 
-## Primera pantalla GC9A01 con LVGL
+## Dos pantallas GC9A01 con LVGL
 
-Al arrancar se inicializa una pantalla SPI GC9A01 de 240 x 240 y se muestra
-`GC9A01 / LVGL OK` en cian sobre fondo negro. Es una prueba estatica: todavia
-no muestra datos OBD ni inicializa la segunda pantalla. La comunicacion SPI
-no comprueba que la pantalla este conectada; hay que verificar la imagen.
+Al arrancar se inicializan dos pantallas SPI GC9A01 de 240 x 240. Cada una
+muestra su numero y `LVGL OK` en cian sobre fondo negro, con el espejo
+horizontal corregido. Es una prueba estatica: todavia no muestra datos OBD.
+La comunicacion SPI no comprueba que las pantallas esten conectadas; hay que
+verificar ambas imagenes.
 
 Conexion propuesta, usando SPI3 a 10 MHz:
 
-| Pantalla | ESP32-S3 |
-|---|---|
-| SCL / SCK | GPIO12 |
-| SDA / MOSI | GPIO11 |
-| CS | GPIO10 |
-| DC | GPIO9 |
-| RST | GPIO8 |
-| GND | GND |
-| VCC | Alimentacion segun el modulo |
-| BL / LED | Alimentacion o control segun el modulo |
+| Pantalla | ESP32-S3 | Wire |
+|---|---|---|
+| SCL / SCK, ambas | GPIO12 | <span style="display:inline-block; width:12px; height:12px; background:brown; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Brown |
+| SDA / MOSI, ambas | GPIO11 | <span style="display:inline-block; width:12px; height:12px; background:brown; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Red |
+| CS, pantalla 1 | GPIO10 | <span style="display:inline-block; width:12px; height:12px; background:yellow; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Yellow |
+| CS, pantalla 2 | GPIO13 | <span style="display:inline-block; width:12px; height:12px; background:green; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Green |
+| DC, ambas | GPIO9 | <span style="display:inline-block; width:12px; height:12px; background:orange; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Orange |
+| RST, ambas | GPIO8 | <span style="display:inline-block; width:12px; height:12px; background:blue; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Blue |
+| GND | GND |  |
+| VCC | Alimentacion segun el modulo | |
+| BL / LED | Alimentacion o control segun el modulo | |
 
 Comprobar el esquema del modulo antes de conectar VCC y la retroiluminacion;
 las senales del ESP32-S3 son de 3,3 V. No alimentar directamente desde un
@@ -40,9 +42,43 @@ GPIO una retroiluminacion que requiera mas corriente de la admisible. No se
 controla BL por software en esta etapa. Verificar tambien que los GPIO
 propuestos esten disponibles en la placa concreta.
 
-Para una segunda pantalla se preve compartir SCK, MOSI y DC, y reservar
-GPIO13 para su CS. Su reset y retroiluminacion se concretaran en la siguiente
-etapa. El MCP2515 conserva SPI2 y sus pines actuales.
+Conectar los dos pines RST juntos a GPIO8. Al arrancar, un pulso fisico
+reinicia ambas pantallas antes de inicializarlas; despues la segunda recibe
+un reset por SPI mediante su CS individual. Un pulso posterior en GPIO8
+reiniciaria ambas, no solo una. Esto presupone entradas RST compatibles a
+3,3 V; comprobar el esquema de los modulos antes de unirlas.
+
+Ambos CS permanecen inactivos durante la configuracion del bus. Si es
+necesario mantenerlos inactivos tambien durante el arranque del ESP32, usar
+una resistencia pull-up externa de 10 kOhm a 3,3 V en cada CS. El MCP2515
+conserva SPI2 y sus pines actuales.
+
+## Encoder HW-040
+
+Conexion propuesta para un HW-040 con encoder mecanico y pulsador:
+
+| HW-040 | ESP32-S3 | Wire |
+|---|---|---|
+| CLK | GPIO16 | <span style="display:inline-block; width:12px; height:12px; background:white; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Blanco |
+| DT | GPIO17 | <span style="display:inline-block; width:12px; height:12px; background:grey; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Gris |
+| SW | GPIO18 | <span style="display:inline-block; width:12px; height:12px; background:brown; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Marron |
+| + | 3,3 V |
+| GND | GND |
+
+Comprobar el pinout del modulo y la disponibilidad de los GPIO en la placa.
+No alimentar el modulo a 5 V: sus resistencias pull-up pueden llevar las
+entradas del ESP32 a 5 V. El pulsador debe cerrar a GND. Se habilitan pull-up
+internas para CLK, DT y SW.
+
+Al arrancar se inicializa el encoder y el log serie muestra giro a izquierda
+o derecha y pulsacion o liberacion. Todavia no controla LVGL. La API
+`encoder_init` de `encoder.h` entrega esos eventos mediante un callback;
+este se ejecuta en la tarea de temporizadores de ESP y debe ser breve y no
+bloqueante. La aplicacion envia los eventos a una cola para registrarlos
+desde otra tarea; si la cola se llena se registra un aviso. El decodificador
+software esta pensado para giro manual lento y puede perder pulsos al girar
+rapido; el numero de eventos por muesca depende del encoder. Si el sentido
+es inverso, intercambiar CLK y DT.
 
 ## MCP2515 y OBD-II
 
@@ -50,13 +86,13 @@ Controlador MCP2515 con cristal de 8 MHz, CAN clasico de 11 bits a 500 kbit/s.
 Se reserva SPI2 para el MCP2515 y SPI3 queda libre para las pantallas.
 Asignacion provisional:
 
-| MCP2515 | ESP32-S3 |
-|---|---|
-| SCK | GPIO4 |
-| MOSI | GPIO5 |
-| MISO | GPIO6 |
-| CS | GPIO7 |
-| INT | GPIO15, reservado; el controlador usa sondeo |
+| MCP2515 | ESP32-S3 | Wire |
+|---|---|---|
+| SCK | GPIO4 | <span style="display:inline-block; width:12px; height:12px; background:brown; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Brown |
+| MOSI | GPIO5 | <span style="display:inline-block; width:12px; height:12px; background:brown; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Red |
+| MISO | GPIO6 | <span style="display:inline-block; width:12px; height:12px; background:orange; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Orange |
+| CS | GPIO7 | <span style="display:inline-block; width:12px; height:12px; background:yellow; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Yellow |
+| INT | GPIO15, reservado; el controlador usa sondeo | <span style="display:inline-block; width:12px; height:12px; background:purple; border-radius:2px; vertical-align:middle; margin-right:6px;"></span> Morado |
 
 El modulo debe incluir transceptor CAN. Asegurar niveles logicos compatibles
 con 3,3 V en todas las senales, especialmente MISO e INT. Algunos modulos
