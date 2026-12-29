@@ -9,6 +9,8 @@ int shell_get_bool_param(char *str);
 int shell_cmd_help(shell_cmd_args *args);
 int shell_cmd_reset(shell_cmd_args *args);
 int shell_cmd_version(shell_cmd_args *args);
+int shell_cmd_led(shell_cmd_args *args);
+int shell_cmd_obd(shell_cmd_args *args);
 
 int8_t shell_bussy(void);
 

@@ -1,11 +1,15 @@
 #include "shell_cli_cmd.h"
 
+#include <string.h>
+
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
 #include "trace.h"
 #include "version.h"
 #include "systemPort.h"
+#include "rgb_led.h"
+#include "obd2.h"
 
 //int shell_config_device_default(void);
 //void shell_config_sensors_default(void);
@@ -19,7 +23,7 @@ extern TaskHandle_t shell_task_handle;
  *
  */
 shell_cmds m2m_shell_cmds = {
-     .count 	= 3,
+     .count 	= 5,
      .cmds	= {
           {
           .cmd		= "help",
@@ -35,6 +39,16 @@ shell_cmds m2m_shell_cmds = {
           .cmd		= "reset",
           .desc	= "system reset",
           .func 	= shell_cmd_reset,
+          },
+          {
+          .cmd          = "led",
+          .desc         = "set RGB LED: led <red> <green> <blue> (0-255), or led off",
+          .func         = shell_cmd_led,
+          },
+          {
+          .cmd          = "obd",
+          .desc         = "OBD-II: obd init | rpm | speed | dtc",
+          .func         = shell_cmd_obd,
           }
      },
 };
@@ -144,6 +158,92 @@ int shell_cmd_reset(shell_cmd_args *args)
     shell_printf("System will be reset now\n\r");
     systemDelayMs(1000);
     systemReset();
+    return 0;
+}
+
+static int parse_led_component(const char *text, uint8_t *component)
+{
+    unsigned int value = 0;
+
+    if (*text == '\0') {
+        return 1;
+    }
+
+    while (*text != '\0') {
+        if (*text < '0' || *text > '9') {
+            return 1;
+        }
+        value = value * 10 + (unsigned int)(*text++ - '0');
+        if (value > 255) {
+            return 1;
+        }
+    }
+
+    *component = (uint8_t)value;
+    return 0;
+}
+
+int shell_cmd_led(shell_cmd_args *args)
+{
+    uint8_t red = 0, green = 0, blue = 0;
+
+    if (args->count == 1 && shell_str_cmp("off", args->args[0].val, 3,
+                                          shell_str_len(args->args[0].val)) == 0) {
+        // All components are already zero.
+    } else if (args->count != 3 ||
+               parse_led_component(args->args[0].val, &red) ||
+               parse_led_component(args->args[1].val, &green) ||
+               parse_led_component(args->args[2].val, &blue)) {
+        shell_printf("Usage: led <red> <green> <blue> (0-255) | led off\n\r");
+        return 1;
+    }
+
+    esp_err_t err = rgb_led_set_color(red, green, blue);
+    if (err != ESP_OK) {
+        shell_printf("LED error: %s\n\r", esp_err_to_name(err));
+        return 1;
+    }
+
+    return 0;
+}
+
+int shell_cmd_obd(shell_cmd_args *args)
+{
+    if (args->count != 1) {
+        shell_printf("Usage: obd init | rpm | speed | dtc\n\r");
+        return 1;
+    }
+
+    esp_err_t err;
+    uint16_t ecu_id;
+    if (strcmp(args->args[0].val, "init") == 0) {
+        err = obd2_init();
+        if (err == ESP_OK) shell_printf("MCP2515 initialized\n\r");
+    } else if (strcmp(args->args[0].val, "rpm") == 0) {
+        uint16_t rpm;
+        err = obd2_read_rpm(&rpm, &ecu_id);
+        if (err == ESP_OK) shell_printf("ECU %03X: %u rpm\n\r", (unsigned)ecu_id, (unsigned)rpm);
+    } else if (strcmp(args->args[0].val, "speed") == 0) {
+        uint8_t speed;
+        err = obd2_read_speed(&speed, &ecu_id);
+        if (err == ESP_OK) shell_printf("ECU %03X: %u km/h\n\r", (unsigned)ecu_id, (unsigned)speed);
+    } else if (strcmp(args->args[0].val, "dtc") == 0) {
+        obd2_dtcs_t dtcs;
+        err = obd2_read_dtcs(&dtcs);
+        if (err == ESP_OK) {
+            shell_printf("ECU %03X: %u DTC(s)\n\r", (unsigned)dtcs.ecu_id, (unsigned)dtcs.count);
+            for (size_t i = 0; i < dtcs.count; i++) {
+                shell_printf("%s\n\r", dtcs.codes[i]);
+            }
+        }
+    } else {
+        shell_printf("Usage: obd init | rpm | speed | dtc\n\r");
+        return 1;
+    }
+    if (err != ESP_OK) {
+        shell_printf("OBD error: %s\n\r", esp_err_to_name(err));
+        return 1;
+    }
     return 0;
 }
 
