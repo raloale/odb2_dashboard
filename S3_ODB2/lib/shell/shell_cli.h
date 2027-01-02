@@ -11,7 +11,7 @@
 /**
  * max number of arguments passed with one command to the shell
  */
-#define SHELL_MAX_ARGS 		 3
+#define SHELL_MAX_ARGS 		 5
 
 /**
  * max number of character for a single argument form a command line passed to the shell

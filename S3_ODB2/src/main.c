@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <inttypes.h>
+#include <stdbool.h>
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
@@ -17,11 +18,13 @@
 #include "rgb_led.h"
 #include "display.h"
 #include "encoder.h"
+#include "led_matrix.h"
 
 static const char *TAG = "ESP32S3";
 static QueueHandle_t encoder_events;
 static portMUX_TYPE encoder_drop_lock = portMUX_INITIALIZER_UNLOCKED;
 static uint32_t encoder_dropped;
+static bool matrix_ready;
 
 static void encoder_event(encoder_event_t event, void *context)
 {
@@ -51,6 +54,19 @@ static void encoder_log_task(void *arg)
             case ENCODER_RIGHT: ESP_LOGI(TAG, "Encoder: right"); break;
             case ENCODER_PRESS: ESP_LOGI(TAG, "Encoder: pressed"); break;
             case ENCODER_RELEASE: ESP_LOGI(TAG, "Encoder: released"); break;
+            }
+            if (matrix_ready && event != ENCODER_RELEASE) {
+                led_matrix_encoder_event_t matrix_event;
+                switch (event) {
+                case ENCODER_LEFT: matrix_event = LED_MATRIX_ENCODER_LEFT; break;
+                case ENCODER_RIGHT: matrix_event = LED_MATRIX_ENCODER_RIGHT; break;
+                case ENCODER_PRESS: matrix_event = LED_MATRIX_ENCODER_PRESS; break;
+                default: continue;
+                }
+                esp_err_t err = led_matrix_encoder_event(matrix_event);
+                if (err != ESP_OK) {
+                    ESP_LOGE(TAG, "Matrix encoder event failed: %s", esp_err_to_name(err));
+                }
             }
         }
     }
@@ -91,6 +107,13 @@ void app_main(void)
     {
         ESP_LOGE(TAG, "RGB LED initialization failed: %s", esp_err_to_name(led_err));
     }
+
+    esp_err_t matrix_err = led_matrix_init();
+    if (matrix_err != ESP_OK)
+    {
+        ESP_LOGE(TAG, "LED matrix initialization failed: %s", esp_err_to_name(matrix_err));
+    }
+    matrix_ready = matrix_err == ESP_OK;
 
     res = nvs_Init();
     printf("File system starting ............................................... %s\n\r", res == 0 ? "OK" : "ERR");

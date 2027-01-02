@@ -10,6 +10,7 @@
 #include "systemPort.h"
 #include "rgb_led.h"
 #include "obd2.h"
+#include "led_matrix.h"
 
 //int shell_config_device_default(void);
 //void shell_config_sensors_default(void);
@@ -23,7 +24,7 @@ extern TaskHandle_t shell_task_handle;
  *
  */
 shell_cmds m2m_shell_cmds = {
-     .count 	= 5,
+     .count 	= 6,
      .cmds	= {
           {
           .cmd		= "help",
@@ -49,6 +50,11 @@ shell_cmds m2m_shell_cmds = {
           .cmd          = "obd",
           .desc         = "OBD-II: obd init | rpm | speed | dtc",
           .func         = shell_cmd_obd,
+          },
+          {
+          .cmd          = "matriz",
+          .desc         = "matriz: color <r> <g> <b> | off | rotativo <rpm> <r> <g> <b> | encoder",
+          .func         = shell_cmd_matrix,
           }
      },
 };
@@ -204,6 +210,51 @@ int shell_cmd_led(shell_cmd_args *args)
         return 1;
     }
 
+    return 0;
+}
+
+static int parse_matrix_rpm(const char *text, uint16_t *rpm)
+{
+    unsigned value = 0;
+    if (*text == '\0') return 1;
+    while (*text != '\0') {
+        if (*text < '0' || *text > '9') return 1;
+        value = value * 10 + (unsigned)(*text++ - '0');
+        if (value > LED_MATRIX_MAX_RPM) return 1;
+    }
+    if (value == 0) return 1;
+    *rpm = (uint16_t)value;
+    return 0;
+}
+
+int shell_cmd_matrix(shell_cmd_args *args)
+{
+    uint8_t red, green, blue;
+    uint16_t rpm;
+    esp_err_t err;
+    if (args->count == 1 && strcmp(args->args[0].val, "off") == 0) {
+        err = led_matrix_off();
+    } else if (args->count == 1 && strcmp(args->args[0].val, "encoder") == 0) {
+        err = led_matrix_encoder_start();
+    } else if (args->count == 4 && strcmp(args->args[0].val, "color") == 0 &&
+               !parse_led_component(args->args[1].val, &red) &&
+               !parse_led_component(args->args[2].val, &green) &&
+               !parse_led_component(args->args[3].val, &blue)) {
+        err = led_matrix_set_color(red, green, blue);
+    } else if (args->count == 5 && strcmp(args->args[0].val, "rotativo") == 0 &&
+               !parse_matrix_rpm(args->args[1].val, &rpm) &&
+               !parse_led_component(args->args[2].val, &red) &&
+               !parse_led_component(args->args[3].val, &green) &&
+               !parse_led_component(args->args[4].val, &blue)) {
+        err = led_matrix_rotate(rpm, red, green, blue);
+    } else {
+        shell_printf("Usage: matriz color <r> <g> <b> | off | rotativo <rpm> <r> <g> <b> | encoder (RGB 0-255, RPM 1-300)\n\r");
+        return 1;
+    }
+    if (err != ESP_OK) {
+        shell_printf("Matrix error: %s\n\r", esp_err_to_name(err));
+        return 1;
+    }
     return 0;
 }
 

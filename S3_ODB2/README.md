@@ -14,6 +14,37 @@ Usar la API desde una sola tarea o sincronizar las llamadas externamente.
 Desde la shell serie, usar `led <rojo> <verde> <azul>` con valores decimales
 de 0 a 255, por ejemplo `led 255 0 0` para rojo. `led off` apaga el LED.
 
+## Matriz circular WS2812B
+
+La matriz de 48 LED utiliza GPIO14 para DIN y otro canal RMT, independiente
+del LED integrado y de los buses de las pantallas y del MCP2515. Se presupone
+una cadena de cuatro circulos consecutivos de 12 LED, con el mismo origen y
+sentido. Al iniciar se apaga; desde la consola:
+
+- `matriz color <r> <g> <b>`: todos los LED del color indicado.
+- `matriz off`: apaga la matriz y detiene el efecto.
+- `matriz rotativo <rpm> <r> <g> <b>`: gira una linea radial formada por un
+  LED de cada circulo; RPM son vueltas completas por minuto, entre 1 y 300.
+- `matriz encoder`: posiciona la linea radial con el encoder. Cada evento de
+  giro avanza una posicion y cada pulsacion cambia a otro color aleatorio de
+  una paleta de siete colores. Se inicia en rojo y en la primera posicion.
+
+Los componentes RGB son enteros de 0 a 255, sin limitacion automatica de
+brillo; el modo encoder utiliza una intensidad fija de 64. Los comandos de
+color, apagado y rotativo desactivan el modo encoder. El sentido
+depende del orden fisico de la cadena. El control es una prueba inicial y
+requiere verificar el orden y funcionamiento con la matriz real.
+
+Alimentar la matriz con una fuente de 5 V dimensionada para los 48 LED y
+conectar GND de la fuente, la matriz y el ESP32 en comun. Como estimacion
+conservadora, blanco maximo puede requerir hasta 2,9 A; comprobar los datos
+del modulo. No alimentar la matriz desde un GPIO ni asumir que el regulador
+de la placa soporta esa corriente. Conectar GPIO14 a DIN mediante un
+adaptador logico de 3,3 V a 5 V apropiado (p. ej. 74AHCT); no conectar una
+salida de 5 V al ESP32. Son recomendables una resistencia de 330-470 ohmios
+cerca de DIN y un condensador de desacoplo cerca de la alimentacion. Comprobar
+el pinout y que GPIO14 este disponible en la placa concreta.
+
 ## Dos pantallas GC9A01 con LVGL
 
 Al arrancar se inicializan dos pantallas SPI GC9A01 de 240 x 240. Cada una
